@@ -161,7 +161,8 @@ module tb_kosmos_v03_physics_gate;
         end
     endtask
 
-    task automatic check_revoked_open(input [7:0] blocked_verdict);
+    task automatic check_revoked_open(input [7:0] blocked_verdict,
+                                      input [1:0] expected_lock_state);
         begin
             @(negedge clk);
             por_rst_n = 1'b0;
@@ -191,6 +192,8 @@ module tb_kosmos_v03_physics_gate;
             #1;
             if (act_enable_p !== 1'b0 || act_enable_n !== 1'b1 || verdict_code !== blocked_verdict)
                 $fatal(1, "T2 did not block actuation for verdict %h", blocked_verdict);
+            if (lock_state !== expected_lock_state || realized_cnt !== 32'd0)
+                $fatal(1, "T2 left incorrect transaction state for verdict %h", blocked_verdict);
 
             // Restoring physics inputs cannot reissue the consumed authorization.
             set_clean_open_defaults();
@@ -257,9 +260,9 @@ module tb_kosmos_v03_physics_gate;
         if (act_enable_p !== 1'b1 || verdict_code !== 8'hA5)
             fail_now("T2 failed to fire pulse");
 
-        check_revoked_open(8'h3C);
-        check_revoked_open(8'h5A);
-        check_revoked_open(8'h00);
+        check_revoked_open(8'h3C, 2'd2);
+        check_revoked_open(8'h5A, 2'd2);
+        check_revoked_open(8'h00, 2'd3);
         $display("[PASS] T2 blocked for HOLD, TRAP, and KILL after T1.");
 
         // 3. Optional external vector parity streaming for C11 <-> RTL XOR == 0 proof
