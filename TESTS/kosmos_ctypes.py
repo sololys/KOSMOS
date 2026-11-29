@@ -27,6 +27,7 @@ KOSMOS_MAX_DEGREE = 4
 KOSMOS_GRID_N = 4
 KOSMOS_GRID_CELLS = 64
 KOSMOS_NASH_MAX_K = 8
+KOSMOS_AG109_NUM_BINS = 41
 
 KOSMOS_L01_KEY_MAGIC = 0x4B4F534D4F533031
 
@@ -153,6 +154,45 @@ class KosmosGate(ctypes.Structure):
 
 class KosmosU128(ctypes.Structure):
     _fields_ = [("lo", ctypes.c_uint64), ("hi", ctypes.c_uint64)]
+
+
+class KosmosU256(ctypes.Structure):
+    _fields_ = [("w", ctypes.c_uint64 * 4)]
+
+
+class KosmosAg109Frame(ctypes.Structure):
+    _fields_ = [
+        ("counts", ctypes.c_uint32 * KOSMOS_AG109_NUM_BINS),
+        ("total_photons", ctypes.c_uint64),
+        ("c_inf", ctypes.c_uint32),
+        ("min_counts", ctypes.c_uint32),
+        ("peak_bin_offset", ctypes.c_int32),
+        ("residual_bins", ctypes.c_int32),
+        ("dip_depth", ctypes.c_uint32),
+        ("witness_3sig_ok", ctypes.c_uint8),
+    ]
+
+
+class KosmosSchwarzschildCfg(ctypes.Structure):
+    _fields_ = [
+        ("r_s", ctypes.c_uint64),
+        ("horizon_guard_c", ctypes.c_uint64),
+        ("tolerance_deadz", KosmosU256),
+    ]
+
+
+class KosmosV04RtlVec(ctypes.Structure):
+    _fields_ = [
+        ("r_s", ctypes.c_uint64),
+        ("horizon_guard_c", ctypes.c_uint64),
+        ("r1", ctypes.c_uint64),
+        ("r2", ctypes.c_uint64),
+        ("freq_p", ctypes.c_uint64),
+        ("freq_q", ctypes.c_uint64),
+        ("tolerance_deadz", KosmosU256),
+        ("bin_counts", ctypes.c_uint16 * KOSMOS_AG109_NUM_BINS),
+        ("has_l01_witness", ctypes.c_uint8),
+    ]
 
 
 class KosmosChannelSlot(ctypes.Structure):
@@ -618,5 +658,25 @@ def load_kosmos() -> ctypes.CDLL:
 
     lib.kosmos_eval_v03_rtl_twin.argtypes = [ctypes.POINTER(KosmosV03RtlVec)]
     lib.kosmos_eval_v03_rtl_twin.restype = ctypes.c_uint8
+
+    lib.kosmos_eval_ag109_mossbauer.argtypes = [
+        ctypes.POINTER(KosmosAg109Frame),
+        ctypes.POINTER(ctypes.c_uint8),
+    ]
+    lib.kosmos_eval_ag109_mossbauer.restype = ctypes.c_int
+
+    lib.kosmos_eval_schwarzschild_256.argtypes = [
+        ctypes.POINTER(KosmosSchwarzschildCfg),
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.POINTER(KosmosU256),
+        ctypes.POINTER(ctypes.c_uint8),
+    ]
+    lib.kosmos_eval_schwarzschild_256.restype = ctypes.c_int
+
+    lib.kosmos_eval_v04_rtl_twin.argtypes = [ctypes.POINTER(KosmosV04RtlVec)]
+    lib.kosmos_eval_v04_rtl_twin.restype = ctypes.c_uint8
 
     return lib

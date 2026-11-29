@@ -38,6 +38,7 @@ Dette manifestet fastsetter hva som ble beholdt fra utkast I og II, og hvilke fe
 | **`SPEC/10` · Nitonisk rom** | Lokal treghet inne i én node | $\Delta t > 0$, $m_i \ge 1$, $\lvert m_i \Delta^2 q_i \rvert \le F_{\max,i} \Delta t$, eksakt doblet kinetisk arbeid (ingen `1/2 == 0` gratisenergi) og retten til hvile (`HOLD`). |
 | **`SPEC/11` · Nashusistisk rom** | Koblede kanaler og gjensidighet | Parvis 3.-lovs-symmetri $C_{ij} == C_{ji}$ og $F_{ij} + F_{ji} == 0$ (uten død kanselleringssum) pluss strengt Nash-punkt $2\lvert \sum_j C_{ij} q_j - B_i \rvert < C_{ii}$. |
 | **`SPEC/12` · Horisont & Gödel** | Mellom noder og mot evighetsløkker | Minkowski-lyskjegle $\Delta r^2 \le c^2 \Delta t^2$, luftspalte-lås med åpningsarbeid, entropitak $\dot{S}_{\mathrm{gen}} \le \dot{S}_{\mathrm{sink}}$ og Gödel-iterasjonstak mot selvreferanse. |
+| **`SPEC/13` · $^{109}\text{Ag}$ & Schwarzschild (`v0.4`)** | Stasjonært tyngdegitter og horisont | 32-bits fotonsum $\ge 5\,625$, kryssmultiplisert $3\sigma\text{-dipp}$ $(C_\infty - C_{\min})^2 \ge 9 C_\infty$, Moreau-dødsone $\lvert k \rvert \le 1$, og 256-bits divisjonsfri $q^2 r_1(r_2 - r_s) = p^2 r_2(r_1 - r_s)$. |
 
 ---
 

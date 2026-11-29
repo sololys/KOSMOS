@@ -13,7 +13,7 @@
 * **Lisens / License:** Apache-2.0
 * **Bevisgrense / Evidence Boundary:** `L1 Deterministisk Programvare & Syntetiserbar RTL` · `INSPIRED_BY != IMPLEMENTS != PROVES`
 
-> **In English:** **KOSMOS** (`v0.3`) is a zero-dependency, integer-only (`0 float`) state-transition, crash-recovery, and hardware-interlock kernel implemented in strict C11 (`-Werror -pedantic`, `ASan/UBSan`) and synthesizable `IEEE 1800-2012` SystemVerilog RTL (`Yosys` verified, `256/256` vector `XOR == 0` parity against C11). Inside the resting 3D symplectic chamber at $0.00\text{ V DC}$ (`HOLD`), trajectories $(q, p)$ can be reversed via $J(q, p) = (q, -p)$ without advancing history; crossing into committed state requires a two-stroke cryptographic witness gate ($W_{\mathrm{PRE}} \to W_{\mathrm{POST}}$), `fsync`-before-pulse binary `WAL` with `KTRN` torn-write quarantine, complementary dual-rail crowbar logic, 1,024-channel `TRAP` isolation, picosecond Time-of-Flight light-cone bounds, and 3D discrete exterior calculus (`SPEC/00`–`12` in English; run `make verify`).
+> **In English:** **KOSMOS** (`v0.4`) is a zero-dependency, integer-only (`0 float`) state-transition, crash-recovery, and hardware-interlock kernel implemented in strict C11 (`-Werror -pedantic`, `ASan/UBSan`) and synthesizable `IEEE 1800-2012` SystemVerilog RTL (`Yosys` verified, `XOR == 0` parity against C11; constitutional companion kernel: [`rosetta-omni-codex`](https://github.com/sololys/rosetta-omni-codex)). Inside the resting 3D symplectic chamber at $0.00\text{ V DC}$ (`HOLD`), trajectories $(q, p)$ can be reversed via $J(q, p) = (q, -p)$ without advancing history; crossing into committed state requires a two-stroke cryptographic witness gate ($W_{\mathrm{PRE}} \to W_{\mathrm{POST}}$), `fsync`-before-pulse binary `WAL` with `KTRN` torn-write quarantine, complementary dual-rail crowbar logic, 1,024-channel `TRAP` isolation, picosecond Time-of-Flight light-cone bounds, 3D discrete exterior calculus, and 256-bit division-free Schwarzschild & stationary $^{109}\text{Ag}$ Mössbauer lattice gates (`SPEC/00`–`13`; run `make verify`).
 
 ---
 
@@ -86,6 +86,7 @@ Et punkt i kandidatrommet har fem koordinater $x = (h, q, p, u, s)$: historisk p
 4. **To-takts realisering (`OPEN != REALIZED`) og kaldstart-lås (`v0.2`):** Godkjent $W_{\mathrm{PRE}}$ gir dommen `OPEN` (`0xA5`), skriver binær WAL-post med `fsync()` og flytter slusen til `IN_FLIGHT`. Forsvinner strømmen før $W_{\mathrm{POST}}$, gjenoppstår porten ved kaldstart fra disk direkte i `UNRESOLVED` med $u = 0$, og gjenoppretting krever engangs `HMAC-SHA256`-signatur over gjeldende `head_hash`.
 5. **Kanalisolasjon, pikosekund-flytid, 128-bits hjørnevakt og dual-rail (`v0.2` / `v0.2.1`):** 1 024 lokalt endelige kanaler ($\deg \le 4$) med isolert `TRAP` (`0x5A`), Alexandrov-tidsvindu $[\tau_{\min} + \delta\tau_{\text{cal}}, \tau_{\max} - \delta\tau_{\text{cal}}]$, rotfri 128-bits kulevakt som fanger hjørnefeller som $(80, 80, 10)$ mot $100^2$, og komplementær dual-rail SystemVerilog-sluse med to-syklus `WAL-før-puls` og `KTRN`-karantene.
 6. **3D cellekalkyle, Nitonisk treghet, Nashusistisk gjensidighet og kausal horisont (`v0.3`):** Eksakte heltallsoperatorer (`grad`, `curl`, `div`, 7-punkts `laplacian`) med $D_1 D_0 \equiv 0$, $D_2 D_1 \equiv 0$ og Faraday–Lenz-lås (`SPEC/09`), lokal treghet og doblet kinetisk arbeid med retten til hvile (`SPEC/10`), parvis 3.-lovs-symmetri og diskret Nash-likevekt (`SPEC/11`), samt Minkowski-lyskjegle, luftspalte-lås, entropitak og Gödel-vitnegrense med bit-eksakt `XOR == 0` paritet mellom C11 og RTL (`SPEC/12`).
+7. **Stasjonært $^{109}\text{Ag}$ Mössbauer-tyngdegitter og 256-bits Schwarzschild-lås (`v0.4`, `SPEC/13`):** 41-stripes $10\;\mu\text{m}$ detektorgitter med 32-bits fotonsum ($\ge 5\,625$), kryssmultiplisert $3\sigma\text{-dippsperre}$ $(C_\infty - C_{\min})^2 \ge 9 C_\infty$ mot ett-fotons Poisson-støy, Moreau-dødsone $C = 1\text{ bin}$ og portabel 256-bits divisjonsfri Schwarzschild-rødforskyvning $q^2 r_1(r_2 - r_s) = p^2 r_2(r_1 - r_s)$ uten 128-bits trunkering (`128/128` C11 $\leftrightarrow$ RTL `XOR == 0`).
 
 ---
 
@@ -111,11 +112,13 @@ KOSMOS/
 |   |-- 09_CELLULAR_FIELD_CALCULUS.md
 |   |-- 10_NEWTONIAN_INERTIA.md
 |   |-- 11_NASH_RECIPROCITY.md
-|   `-- 12_CAUSAL_HORIZON_AND_GODEL.md
+|   |-- 12_CAUSAL_HORIZON_AND_GODEL.md
+|   `-- 13_MOSSBAUER_AND_SCHWARZSCHILD_SLUICE.md
 |-- CORE/
 |   |-- kosmos_space.h
 |   |-- kosmos_v02.h
 |   |-- kosmos_v03.h
+|   |-- kosmos_v04.h
 |   |-- kosmos_sha256.h
 |   |-- kosmos_sha256.c
 |   |-- kosmos_mirror.c
@@ -129,14 +132,17 @@ KOSMOS/
 |   |-- kosmos_cellular_field.c
 |   |-- kosmos_newtonian_inertia.c
 |   |-- kosmos_nash_reciprocity.c
-|   `-- kosmos_horizon_godel.c
+|   |-- kosmos_horizon_godel.c
+|   `-- kosmos_mossbauer_schwarzschild.c
 |-- RTL/
 |   |-- kosmos_gate.sv
 |   |-- tb_kosmos_gate.sv
 |   |-- kosmos_dual_rail_gate.sv
 |   |-- tb_kosmos_dual_rail_gate.sv
 |   |-- kosmos_v03_physics_gate.sv
-|   `-- tb_kosmos_v03_physics_gate.sv
+|   |-- tb_kosmos_v03_physics_gate.sv
+|   |-- kosmos_v04_mossbauer_schwarzschild_gate.sv
+|   `-- tb_kosmos_v04_mossbauer_schwarzschild_gate.sv
 `-- TESTS/
     |-- kosmos_ctypes.py
     |-- test_core_c11.c
@@ -148,6 +154,7 @@ KOSMOS/
     |-- test_v02_extensions.py
     |-- test_round2_adversarial.py
     |-- test_v03_physics_parity.py
+    |-- test_v04_mossbauer_schwarzschild_parity.py
     `-- verify_surface.py
 ```
 
