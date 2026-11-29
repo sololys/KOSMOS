@@ -63,48 +63,82 @@ module kosmos_v04_mossbauer_schwarzschild_gate (
     assign horizon_kill = inside_horizon;
     assign redshift_ok  = (!inside_horizon) && (abs_diff_256 <= tolerance_deadz);
 
-    // 2. Stationary 109Ag 41-bin gravitational detector gate (32-bit sum + 3-sigma dip)
+    // 2. Stationary 109Ag 41-bin gravitational detector gate (32-bit sum + 3-sigma dip + trough/wing guards)
+    wire [15:0]        bin_arr [0:40];
+    genvar g;
+    generate
+        for (g = 0; g < 41; g = g + 1) begin : gen_unpack_bins
+            assign bin_arr[g] = bin_counts_packed[g * 16 +: 16];
+        end
+    endgenerate
+
     logic [31:0]       photon_sum;
     logic [15:0]       min_val;
-    logic [5:0]        min_idx;
+    logic [5:0]        first_min_idx;
+    logic [5:0]        last_min_idx;
+    logic [6:0]        idx_sum;
+    logic [5:0]        center_min_idx;
+    logic [5:0]        trough_span;
     logic [15:0]       bin0, bin40;
     logic [16:0]       edge_sum;
     logic [15:0]       c_inf;
+    logic [15:0]       wing_diff;
+    logic [31:0]       wing_diff_sq;
+    logic [31:0]       wing_rhs;
+    logic              wing_balance_ok;
     logic [15:0]       dip;
     logic [31:0]       dip_sq;
     logic [31:0]       sig_rhs;
     logic signed [6:0] offset_bins;
 
-    assign bin0     = bin_counts_packed[15:0];
-    assign bin40    = bin_counts_packed[655:640];
+    assign bin0     = bin_arr[0];
+    assign bin40    = bin_arr[40];
     assign edge_sum = {1'b0, bin0} + {1'b0, bin40};
     assign c_inf    = edge_sum[16:1];
 
     always_comb begin
         int k;
         logic [15:0] bval;
-        photon_sum = 32'd0;
-        min_val    = 16'hFFFF;
-        min_idx    = 6'd20;
-        bval       = 16'd0;
+        photon_sum    = 32'd0;
+        min_val       = 16'hFFFF;
+        first_min_idx = 6'd20;
+        last_min_idx  = 6'd20;
+        bval          = 16'd0;
 
         for (k = 0; k < 41; k = k + 1) begin
-            bval       = bin_counts_packed[k * 16 +: 16];
+            bval       = bin_arr[k];
             photon_sum = photon_sum + {16'd0, bval};
             if (bval < min_val) begin
-                min_val = bval;
-                min_idx = k[5:0];
+                min_val       = bval;
+                first_min_idx = k & 6'h3F;
+                last_min_idx  = k & 6'h3F;
+            end else if (bval == min_val) begin
+                last_min_idx  = k & 6'h3F;
             end
         end
+
+        trough_span     = last_min_idx - first_min_idx;
+        idx_sum         = {1'b0, first_min_idx} + {1'b0, last_min_idx};
+        center_min_idx  = idx_sum >> 1;
+
+        wing_diff       = (bin0 >= bin40) ? (bin0 - bin40) : (bin40 - bin0);
+        wing_diff_sq    = {16'd0, wing_diff} * {16'd0, wing_diff};
+        wing_rhs        = 32'd36 * {16'd0, c_inf};
+        wing_balance_ok = (wing_diff_sq <= wing_rhs);
 
         dip         = (c_inf > min_val) ? (c_inf - min_val) : 16'd0;
         dip_sq      = {16'd0, dip} * {16'd0, dip};
         sig_rhs     = 32'd9 * {16'd0, c_inf};
-        offset_bins = $signed({1'b0, min_idx}) - 7'sd20;
+        offset_bins = $signed({1'b0, center_min_idx}) - 7'sd20;
 
         witness_3sig_ok      = (photon_sum >= 32'd5625) && (c_inf > 16'd0) && (dip > 16'd0) && (dip_sq >= sig_rhs);
-        mossbauer_drift_trap = witness_3sig_ok && ((offset_bins > 7'sd5) || (offset_bins < -7'sd5));
-        mossbauer_locked_k   = witness_3sig_ok && (offset_bins >= -7'sd1) && (offset_bins <= 7'sd1);
+        mossbauer_drift_trap = witness_3sig_ok
+                            && ((trough_span > 6'd2) || (offset_bins > 7'sd5) || (offset_bins < -7'sd5));
+        mossbauer_locked_k   = witness_3sig_ok
+                            && (trough_span <= 6'd2)
+                            && wing_balance_ok
+                            && (offset_bins >= -7'sd1)
+                            && (offset_bins <= 7'sd1);
 
         // Priority resolution: KILL (0x00) > TRAP (0x5A) > HOLD (0x3C) > OPEN (0xA5)
         if (horizon_kill) begin

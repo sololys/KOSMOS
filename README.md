@@ -169,8 +169,8 @@ make verify
 `make verify` kjører hele kjeden uten eksterne pakker:
 
 * **C11-kjerne med ASan/UBSan:** Kompilerer `CORE/` og `TESTS/test_core_c11.c` med `gcc -std=c11 -Wall -Wextra -Werror -pedantic -Wconversion -Wsign-conversion -fsanitize=address,undefined`.
-* **SystemVerilog RTL & syntesesjekk:** Kjører `iverilog -g2012 -Wall` på alle tre RTL-slusene (`kosmos_gate.sv`, `kosmos_dual_rail_gate.sv` og `kosmos_v03_physics_gate.sv`) og verifiserer syntetiserbarhet gjennom `yosys` (`0 latches, 0 errors`).
-* **Åtte Python-bruddprøver mot `libkosmos.so`:** Verifiserer speilinvolusjon, $L^\infty\text{-grenser}$, Belnap–Dunn Chu-vitner, prefikslås med Cantor-sylindere, kaldstart-WAL (`KTRN`), 1 024-kanals `TRAP`, 3D cellekalkyle og `256`-vektors C11 $\leftrightarrow$ RTL `XOR == 0`-paritet.
+* **SystemVerilog RTL & syntesesjekk:** Kjører `iverilog -g2012 -Wall` på alle fire RTL-slusene (`kosmos_gate.sv`, `kosmos_dual_rail_gate.sv`, `kosmos_v03_physics_gate.sv` og `kosmos_v04_mossbauer_schwarzschild_gate.sv`) og verifiserer syntetiserbarhet gjennom `yosys` (`0 latches, 0 errors`).
+* **Ni Python-bruddprøver mot `libkosmos.so`:** Verifiserer speilinvolusjon, $L^\infty\text{-grenser}$, Belnap–Dunn Chu-vitner, prefikslås med Cantor-sylindere, kaldstart-WAL (`KTRN`), 1 024-kanals `TRAP`, 3D cellekalkyle, $^{109}\text{Ag}$ Mössbauer / 256-bits Schwarzschild og `384`-vektors samlet C11 $\leftrightarrow$ RTL `XOR == 0`-paritet.
 * **Overflate- og seglkontroll:** Verifiserer `0 float` i kjerne og RTL, `0` lekkede stier, kollisjonsfri MathJax, rette `text`-rammer og gyldig `MANIFEST.sha256`.
 
 ---

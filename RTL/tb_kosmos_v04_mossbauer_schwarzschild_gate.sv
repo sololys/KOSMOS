@@ -94,6 +94,22 @@ module tb_kosmos_v04_mossbauer_schwarzschild_gate;
         #1;
         if (verdict !== 8'h5A) $fatal(1, "Expected TRAP (0x5A) on +7 bin drift, got 0x%02x", verdict);
 
+        // Directed self-test 3b: Dead detector bank (bins 19..30 == 0) -> TRAP (0x5A), NEVER false OPEN!
+        set_flat_bins(16'd500);
+        for (idx = 19; idx <= 30; idx = idx + 1) begin
+            bin_counts_packed[idx * 16 +: 16] = 16'd0;
+        end
+        #1;
+        if (verdict !== 8'h5A) $fatal(1, "Expected TRAP (0x5A) on dead-strip bank, got 0x%02x", verdict);
+
+        // Directed self-test 3c: Tilted continuum wings (bin0=350, bin40=650, bin20=300) -> HOLD (0x3C)
+        set_flat_bins(16'd500);
+        bin_counts_packed[0 * 16 +: 16]  = 16'd350;
+        bin_counts_packed[40 * 16 +: 16] = 16'd650;
+        bin_counts_packed[20 * 16 +: 16] = 16'd300;
+        #1;
+        if (verdict !== 8'h3C) $fatal(1, "Expected HOLD (0x3C) on broken wing baseline, got 0x%02x", verdict);
+
         // Directed self-test 4: Horizon breach (r1 <= r_s + C) -> KILL (0x00)
         r1 = 64'd8_870_500;
         #1;

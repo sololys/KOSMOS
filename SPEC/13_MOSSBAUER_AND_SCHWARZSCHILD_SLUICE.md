@@ -13,10 +13,11 @@ Overgangen på $88\text{ keV}$ i $^{109}\text{Ag}$ har naturlig linjebredde som 
 2. **Kryssmultiplisert $3\sigma\text{-absorpsjonsdipp}$ mot Poisson-støy:** For å hindre at et tilfeldig fall på ett enkelt foton ($499$ mot kantfluks $C_\infty = 500$) forveksles med ekte kjerneabsorpsjon, kreves:
    $$C_\infty = \left\lfloor \frac{C_0 + C_{40}}{2} \right\rfloor > C_{\min}, \qquad (C_\infty - C_{\min})^2 \ge 9 \cdot C_\infty$$
    Er $N_\gamma < 5\,625$ eller $(C_\infty - C_{\min})^2 < 9 \cdot C_\infty$, avvises vitnet til **`HOLD` (`0x3C`)**.
-3. **Moreau-dødsone og avdriftskarantene:** Med avvik $k = i_{\min} - 20$ og dødsone $C = 1\text{ bin}$ ($\pm 10\;\mu\text{m}$):
-   * $\lvert k \rvert > 5$ ($> 50\;\mu\text{m}$ vertikal avdrift) rutes til **`TRAP` (`0x5A`)** for aktiv høydekompensasjon $\Delta Z$.
-   * $1 < \lvert k \rvert \le 5$ gir ikke-null rest utenfor resonanskjernen og holdes i **`HOLD` (`0x3C`)**.
-   * $\lvert k \rvert \le 1$ gir eksakt nullrest i $K$.
+3. **Bunnspenn, vingebalanse, Moreau-dødsone og avdriftskarantene:** Med første og siste minimumsstripe $i_{\mathrm{first}}, i_{\mathrm{last}}$, senter $i_c = \lfloor (i_{\mathrm{first}} + i_{\mathrm{last}}) / 2 \rfloor$, avvik $k = i_c - 20$ og dødsone $C = 1\text{ bin}$ ($\pm 10\;\mu\text{m}$):
+   * **Døde detektorstriper / bred bunn ($i_{\mathrm{last}} - i_{\mathrm{first}} > 2$):** En bred, flat bunn eller dobbeltdipp rutes direkte til **`TRAP` (`0x5A`)** slik at døde detektorkanaler aldri kan utløse falsk `OPEN`.
+   * **Stor vertikal avdrift ($\lvert k \rvert > 5$, $> 50\;\mu\text{m}$):** Rutes til **`TRAP` (`0x5A`)** for aktiv høydekompensasjon $\Delta Z$.
+   * **Moderat avdrift ($1 < \lvert k \rvert \le 5$) eller skjev kantfluks ($(C_0 - C_{40})^2 > 36 \cdot C_\infty$):** Holdes trygt ved $0\text{ mV}$ i **`HOLD` (`0x3C`)**.
+   * **Smal resonanskjerne ($i_{\mathrm{last}} - i_{\mathrm{first}} \le 2$, $(C_0 - C_{40})^2 \le 36 \cdot C_\infty$, $\lvert k \rvert \le 1$):** Eksakt nullrest i $K$.
 
 ---
 

@@ -10,6 +10,7 @@
 
 #include "kosmos_space.h"
 #include "kosmos_v02.h"
+#include "kosmos_v04.h"
 #include "kosmos_sha256.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -364,12 +365,71 @@ static void test_concurrent_two_process_wal_flock(void) {
     (void)unlink(wal_path);
 }
 
+static void test_v04_mossbauer_and_schwarzschild_asan_ubsan(void) {
+    kosmos_ag109_frame_t mf;
+    kosmos_schwarzschild_cfg_t scfg;
+    kosmos_u256_t diff256;
+    uint8_t verdict = 0u;
+    uint32_t i;
+
+    /* NULL safety */
+    ASSERT_TRUE(kosmos_eval_ag109_mossbauer(NULL, &verdict) == KOSMOS_ERR_NULL, "NULL mf");
+    ASSERT_TRUE(kosmos_eval_schwarzschild_256(NULL, 100u, 100u, 1u, 1u, &diff256, &verdict) == KOSMOS_ERR_NULL, "NULL scfg");
+    ASSERT_TRUE(kosmos_eval_v04_rtl_twin(NULL) == KOSMOS_VERDICT_KILL, "NULL rtl vec");
+
+    /* 1. Dead detector strip bank (bins 19..30 == 0) must NOT emit false OPEN -> TRAP (0x5A) */
+    memset(&mf, 0, sizeof(mf));
+    for (i = 0u; i < KOSMOS_AG109_NUM_BINS; ++i) {
+        mf.counts[i] = (i >= 19u && i <= 30u) ? 0u : 500u;
+    }
+    ASSERT_TRUE(kosmos_eval_ag109_mossbauer(&mf, &verdict) == KOSMOS_OK, "dead-strip eval");
+    ASSERT_TRUE(verdict == KOSMOS_VERDICT_TRAP, "dead-strip bank failed to quarantine in TRAP");
+
+    /* 2. Tilted/broken wing baseline (counts[0]=350, counts[40]=650) with center dip=300 -> HOLD (0x3C) */
+    for (i = 0u; i < KOSMOS_AG109_NUM_BINS; ++i) {
+        mf.counts[i] = 500u;
+    }
+    mf.counts[0] = 350u;
+    mf.counts[40] = 650u;
+    mf.counts[20] = 300u;
+    ASSERT_TRUE(kosmos_eval_ag109_mossbauer(&mf, &verdict) == KOSMOS_OK, "tilted-wing eval");
+    ASSERT_TRUE(verdict == KOSMOS_VERDICT_HOLD, "broken continuum wing must hold at 0 mV");
+
+    /* 3. Clean narrow 2-bin resonance trough (bins 19,20 == 300) -> OPEN (0xA5) */
+    for (i = 0u; i < KOSMOS_AG109_NUM_BINS; ++i) {
+        mf.counts[i] = 500u;
+    }
+    mf.counts[19] = 300u;
+    mf.counts[20] = 300u;
+    ASSERT_TRUE(kosmos_eval_ag109_mossbauer(&mf, &verdict) == KOSMOS_OK, "2-bin center eval");
+    ASSERT_TRUE(verdict == KOSMOS_VERDICT_OPEN, "narrow 20 um resonance trough should OPEN");
+
+    /* 4. 256-bit Schwarzschild at Earth nm scale + u64 overflow horizon KILL */
+    memset(&scfg, 0, sizeof(scfg));
+    scfg.r_s = 8870000ULL;
+    scfg.horizon_guard_c = 1000ULL;
+    ASSERT_TRUE(kosmos_eval_schwarzschild_256(
+        &scfg, 6371000000000000ULL, 6371000000000000ULL,
+        100000000000ULL, 100000000000ULL, &diff256, &verdict
+    ) == KOSMOS_OK, "256b exact eq");
+    ASSERT_TRUE(verdict == KOSMOS_VERDICT_OPEN && diff256.w[0] == 0ULL && diff256.w[3] == 0ULL, "256b OPEN");
+
+    scfg.r_s = UINT64_MAX - 5ULL;
+    scfg.horizon_guard_c = 10ULL;
+    ASSERT_TRUE(kosmos_eval_schwarzschild_256(
+        &scfg, 6371000000000000ULL, 6371000000000000ULL,
+        100000000000ULL, 100000000000ULL, &diff256, &verdict
+    ) == KOSMOS_OK, "256b horizon wrap");
+    ASSERT_TRUE(verdict == KOSMOS_VERDICT_KILL, "u64 horizon wrap must KILL");
+}
+
 int main(void) {
     test_concurrent_two_process_wal_flock();
     test_sha256_fips_vectors();
     test_affine_and_antisymplectic_mirror();
     test_end_to_end_gate_invariants();
     test_v02_cold_boot_and_hmac();
-    printf("[PASS] C11 v0.2 core + WAL cold-boot + ASan/UBSan suite verified.\n");
+    test_v04_mossbauer_and_schwarzschild_asan_ubsan();
+    printf("[PASS] C11 v0.2-v0.4 core + WAL cold-boot + ASan/UBSan suite verified.\n");
     return 0;
 }

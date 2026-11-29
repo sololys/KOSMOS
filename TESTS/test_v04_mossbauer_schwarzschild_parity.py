@@ -81,6 +81,21 @@ def test_ag109_shot_noise_and_32bit_flux_guards(lib: ctypes.CDLL) -> None:
     assert lib.kosmos_eval_ag109_mossbauer(ctypes.byref(mf), ctypes.byref(verdict)) == KOSMOS_OK
     assert verdict.value == KOSMOS_VERDICT_TRAP
 
+    # 5. Dead detector strip bank (bins 19..30 == 0) must quarantine to TRAP (0x5A), never false OPEN!
+    for i in range(KOSMOS_AG109_NUM_BINS):
+        mf.counts[i] = 0 if (19 <= i <= 30) else 500
+    assert lib.kosmos_eval_ag109_mossbauer(ctypes.byref(mf), ctypes.byref(verdict)) == KOSMOS_OK
+    assert verdict.value == KOSMOS_VERDICT_TRAP
+
+    # 6. Tilted/broken wing baseline ((C_0 - C_40)^2 > 36 * C_inf) must hold at 0 mV -> HOLD (0x3C)
+    for i in range(KOSMOS_AG109_NUM_BINS):
+        mf.counts[i] = 500
+    mf.counts[0] = 350
+    mf.counts[40] = 650
+    mf.counts[20] = 300
+    assert lib.kosmos_eval_ag109_mossbauer(ctypes.byref(mf), ctypes.byref(verdict)) == KOSMOS_OK
+    assert verdict.value == KOSMOS_VERDICT_HOLD
+
 
 def test_schwarzschild_256bit_beyond_128bit_horizon(lib: ctypes.CDLL) -> None:
     cfg = KosmosSchwarzschildCfg()

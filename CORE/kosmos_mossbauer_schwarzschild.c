@@ -36,6 +36,9 @@ static void unpack_u128_to_u32(kosmos_u128_t v, uint32_t limbs[4]) {
 
 void kosmos_u256_mul_u128(kosmos_u128_t a, kosmos_u128_t b, kosmos_u256_t *out) {
     uint32_t a32[4];
+    if (out == NULL) {
+        return;
+    }
     uint32_t b32[4];
     uint64_t p32[8] = {0u, 0u, 0u, 0u, 0u, 0u, 0u, 0u};
     uint32_t i;
@@ -70,6 +73,9 @@ static int u256_cmp(const kosmos_u256_t *a, const kosmos_u256_t *b) {
 }
 
 int kosmos_u256_le(const kosmos_u256_t *a, const kosmos_u256_t *b) {
+    if (a == NULL || b == NULL) {
+        return 0;
+    }
     return (u256_cmp(a, b) <= 0) ? 1 : 0;
 }
 
@@ -89,6 +95,9 @@ static void u256_sub_ge(const kosmos_u256_t *hi_val, const kosmos_u256_t *lo_val
 }
 
 void kosmos_u256_abs_diff(const kosmos_u256_t *a, const kosmos_u256_t *b, kosmos_u256_t *out) {
+    if (a == NULL || b == NULL || out == NULL) {
+        return;
+    }
     if (u256_cmp(a, b) >= 0) {
         u256_sub_ge(a, b, out);
     } else {
@@ -112,8 +121,16 @@ kosmos_status_t kosmos_eval_ag109_mossbauer(
 ) {
     uint64_t sum_photons = 0ULL;
     uint32_t min_val = UINT32_MAX;
-    uint32_t min_idx = KOSMOS_AG109_CENTER_IDX;
+    uint32_t first_min_idx = KOSMOS_AG109_CENTER_IDX;
+    uint32_t last_min_idx = KOSMOS_AG109_CENTER_IDX;
+    uint32_t center_min_idx;
+    uint32_t trough_span;
+    uint32_t c0;
+    uint32_t c40;
     uint32_t c_inf;
+    uint32_t wing_diff;
+    uint64_t wing_diff_sq;
+    uint64_t wing_rhs;
     uint32_t dip;
     uint64_t dip_sq;
     uint64_t sig_rhs;
@@ -128,11 +145,23 @@ kosmos_status_t kosmos_eval_ag109_mossbauer(
         sum_photons += (uint64_t)c;
         if (c < min_val) {
             min_val = c;
-            min_idx = i;
+            first_min_idx = i;
+            last_min_idx = i;
+        } else if (c == min_val) {
+            last_min_idx = i;
         }
     }
 
-    c_inf = (uint32_t)(((uint64_t)mf->counts[0] + (uint64_t)mf->counts[KOSMOS_AG109_NUM_BINS - 1u]) >> 1u);
+    trough_span = last_min_idx - first_min_idx;
+    center_min_idx = (first_min_idx + last_min_idx) >> 1u;
+
+    c0 = mf->counts[0];
+    c40 = mf->counts[KOSMOS_AG109_NUM_BINS - 1u];
+    c_inf = (uint32_t)(((uint64_t)c0 + (uint64_t)c40) >> 1u);
+    wing_diff = (c0 >= c40) ? (c0 - c40) : (c40 - c0);
+    wing_diff_sq = (uint64_t)wing_diff * (uint64_t)wing_diff;
+    wing_rhs = 36ULL * (uint64_t)c_inf;
+
     dip = (c_inf > min_val) ? (c_inf - min_val) : 0u;
     dip_sq = (uint64_t)dip * (uint64_t)dip;
     sig_rhs = 9ULL * (uint64_t)c_inf;
@@ -140,7 +169,7 @@ kosmos_status_t kosmos_eval_ag109_mossbauer(
     mf->total_photons = sum_photons;
     mf->c_inf = c_inf;
     mf->min_counts = min_val;
-    mf->peak_bin_offset = (int32_t)min_idx - (int32_t)KOSMOS_AG109_CENTER_IDX;
+    mf->peak_bin_offset = (int32_t)center_min_idx - (int32_t)KOSMOS_AG109_CENTER_IDX;
     mf->residual_bins = moreau_deadzone_bins(mf->peak_bin_offset, KOSMOS_AG109_DEADZONE_BINS);
     mf->dip_depth = dip;
     mf->witness_3sig_ok = (sum_photons >= (uint64_t)KOSMOS_AG109_MIN_PHOTONS_3SIG
@@ -154,6 +183,12 @@ kosmos_status_t kosmos_eval_ag109_mossbauer(
         return KOSMOS_OK;
     }
 
+    /* Dead-strip bank / wide flat trough or split multi-dip (> 2 bins) -> TRAP (0x5A) */
+    if (trough_span > KOSMOS_AG109_MAX_TROUGH_SPAN) {
+        *verdict_out = KOSMOS_VERDICT_TRAP;
+        return KOSMOS_OK;
+    }
+
     /* Large vertical resonance excursion (> 50 um = 5 bins) isolates to TRAP (0x5A) */
     if (mf->peak_bin_offset > KOSMOS_AG109_TRAP_DRIFT_BINS
         || mf->peak_bin_offset < -KOSMOS_AG109_TRAP_DRIFT_BINS) {
@@ -161,8 +196,8 @@ kosmos_status_t kosmos_eval_ag109_mossbauer(
         return KOSMOS_OK;
     }
 
-    /* Moderate drift (2..5 bins) outside natural +/- 10 um core holds at 0 mV */
-    if (mf->residual_bins != 0) {
+    /* Moderate drift (2..5 bins) or tilted/broken continuum wings (> 6 sigma) -> HOLD (0 mV) */
+    if (mf->residual_bins != 0 || wing_diff_sq > wing_rhs) {
         *verdict_out = KOSMOS_VERDICT_HOLD;
         return KOSMOS_OK;
     }
