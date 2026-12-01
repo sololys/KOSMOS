@@ -25,6 +25,30 @@ Fellen i nesten all digital modellering er å bruke samme tall og samme minnecel
 
 I **KOSMOS** er kandidaten inne i rommet og hendelsen utenfor skilt med et rent topologisk kutt. Posisjonen $q = (x, y, z)$ hviler på et tredimensjonalt gulv uten kunstig nullpunkt, mens spenningen og bevegelsen $p = (p_x, p_y, p_z)$ henger over hvert punkt som dets ledsager. Inne i dette rommet vender fasespeilet $J(q, p) = (q, -p)$ bevegelsen eksakt tilbake ved nytt slag, uten at den historiske adressen rører seg en millimeter. For å krysse dørstokken ut av rommet kreves to adskilte grep: først et uavhengig forhåndsvitne ($W_{\mathrm{PRE}}$) som slipper ett steg ut på broen, og deretter et kjedet ettervitne ($W_{\mathrm{POST}}$) som bekrefter hva som faktisk traff bakken. Forsvinner strømmen midt på broen, stenges slusen i uavklart lås frem til et menneske ved spaken gjør opp regnskapet med ny signatur i loggen.
 
+```text
++------------------------------------------------------------------------+
+|  FOUR-VERDICT SPATIAL TOPOLOGY : BENCH, BULKHEAD & RAIL  (KOSMOS v0.4) |
++------------------------------------------------------------------------+
+|                                                                        |
+|  +--------------------+       SLUICE WALL        +------------------+  |
+|  |    HOLD  (0x3C)    |         (Pi_K)           |   OPEN  (0xA5)   |  |
+|  |   Reversible room  |======[ BOUNDARY ]=======>| Physical action  |  |
+|  | 0.00 V  (can flip) |       |          |       | 5.00 V  (work)   |  |
+|  +--------------------+       |          |       +------------------+  |
+|                      1-channel|          |hard                         |
+|                          fault|          |breach                       |
+|                               v          v                             |
+|                      +----------------+  +------------------+          |
+|                      |  TRAP  (0x5A)  |  |   KILL  (0x00)   |          |
+|                      | Bulkhead vault |  | Severed bus rail |          |
+|                      | 0.00 V latched |  | 0.00 V master cut|          |
+|                      +----------------+  +------------------+          |
+|                       Past one-way wall   Disconnects entire           |
+|                       out of HOLD, yet    control loop from            |
+|                       inside 5.00 V gap   5.00 V actuation             |
++------------------------------------------------------------------------+
+```
+
 ---
 
 ## 1. Den samlede konstruksjonen ($\mathfrak{K}$)
@@ -60,7 +84,7 @@ Et punkt i kandidatrommet har fem koordinater $x = (h, q, p, u, s)$: historisk p
 |                                                                        |
 |  Prefix Law : h_{n+1} = h_n || e_n  (SHA-256 chained, 0 overwrite)     |
 |  Cylinder   : C_{h || e} subset C_h (exact integer prefix depth l)     |
-|  Verdicts   : OPEN (0xA5) | HOLD (0x3C, 0 mV) | KILL (0x00, 0 mV)      |
+|  Verdicts   : OPEN (0xA5) | HOLD (0x3C) | TRAP (0x5A) | KILL (0x00)    |
 +------------------------------------------------------------------------+
 ```
 
