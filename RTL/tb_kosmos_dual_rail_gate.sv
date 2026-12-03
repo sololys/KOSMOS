@@ -10,7 +10,7 @@
 //      0-cycle crowbar_trip AND FRAM preserves fram_unresolved + fram_pending_tag across KILL;
 //      clearing KILL returns to STATE_UNRESOLVED, never straight to STATE_HOLD (Round-2 Brudd 2!)
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 

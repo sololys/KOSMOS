@@ -6,7 +6,7 @@
  * that slip inside L-infinity <= 100, and tracks the logical information-
  * theoretic Landauer lower bound (explicitly distinct from physical calorimetry).
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v02.h"

@@ -7,7 +7,7 @@ Verifies:
   2. Extreme 64-bit corner vectors near M = 2^63 - 1 have zero 128-bit wrap-around
      against Python arbitrary-precision int.
   3. Sticky unresolved_latched in RAM gate survives hard KILL (KILL -> UNRESOLVED -> HOLD).
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

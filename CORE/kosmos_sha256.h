@@ -2,7 +2,7 @@
  * KOSMOS — Symplectic Witness-Gated Realization Space
  * CORE/kosmos_sha256.h : Zero-dependency FIPS 180-4 SHA-256 (0 float)
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #ifndef KOSMOS_SHA256_H

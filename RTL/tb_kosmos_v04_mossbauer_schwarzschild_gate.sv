@@ -2,7 +2,7 @@
  * KOSMOS v0.4 — Standalone & Stdin-Streaming RTL Testbench for SPEC/13
  * RTL/tb_kosmos_v04_mossbauer_schwarzschild_gate.sv
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 `timescale 1ns/1ps

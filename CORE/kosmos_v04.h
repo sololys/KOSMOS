@@ -12,7 +12,7 @@
  * Epistemic Boundary: L1 deterministic integer/rational software & RTL model
  * (INSPIRED_BY != IMPLEMENTS != PROVES).
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #ifndef KOSMOS_V04_H

@@ -5,7 +5,7 @@
  * Includes kosmos_eval_v03_rtl_twin() with bit-exact XOR == 0 parity against
  * RTL/kosmos_v03_physics_gate.sv.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v03.h"

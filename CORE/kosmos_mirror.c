@@ -5,7 +5,7 @@
  * Enforces J(q, p) = (q, -p), J^2 = I, and J* omega = -omega in exact 192-bit
  * signed integer arithmetic with KOSMOS_POISON_MIN (INT64_MIN) fenced out.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_space.h"

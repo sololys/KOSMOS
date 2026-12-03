@@ -1,6 +1,6 @@
 """
 KOSMOS — Shared ctypes binding to build/libkosmos.so (0 float).
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

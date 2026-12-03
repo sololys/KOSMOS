@@ -7,7 +7,7 @@ Verifies:
               strict discrete Nash equilibrium verified against direct potential shifts +/-1.
   4. SPEC/12: Minkowski lightcone, airgap work lock, entropy sink ceiling, Godel loop trap.
   5. Live C11 <-> SystemVerilog vvp streaming across 256 directed + random vectors (XOR == 0).
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

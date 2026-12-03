@@ -9,7 +9,7 @@
 //   - Minkowski lightcone (dr_sq <= ct_sq), airgap work check, entropy ceiling & Godel bound
 //   - Two-cycle FRAM WAL-before-pulse & sticky unresolved_latched across KILL
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 `default_nettype none

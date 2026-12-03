@@ -6,7 +6,7 @@
 //    streams stimulus vectors through kosmos_v03_physics_gate and writes
 //    comb_verdict hex codes for bit-exact XOR == 0 verification against C11!
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 

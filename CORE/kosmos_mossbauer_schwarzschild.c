@@ -2,7 +2,7 @@
  * KOSMOS v0.4 — Stationary 109Ag Mossbauer Lattice & 256-Bit Schwarzschild Gate
  * CORE/kosmos_mossbauer_schwarzschild.c (0 float, 0 heap, 0 compiler extensions)
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v04.h"

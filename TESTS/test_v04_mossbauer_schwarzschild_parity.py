@@ -7,7 +7,7 @@ Verifies:
      computed identically without 128-bit truncation.
   4. Horizon singularity guard (r <= r_s + C or u64 addition wrap) -> KILL (0x00).
   5. Live 128-vector C11 libkosmos.so <-> SystemVerilog vvp -N streaming (XOR == 0).
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

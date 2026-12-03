@@ -7,7 +7,7 @@ Verifies:
   - Replayed auth_nonce trips KILL
   - Power cut or untethered W_POST locks into UNRESOLVED until L01 recovery
   - L01 recovery appends to history without erasing prior fault entries
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

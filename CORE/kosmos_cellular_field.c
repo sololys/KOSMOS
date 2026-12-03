@@ -8,7 +8,7 @@
  *   - div(curl(e))  == 0 identically (exact integer cancellation)
  *   - checkerboard oscillations (+A, -A) are caught without blind spots
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v03.h"

@@ -2,7 +2,7 @@
  * KOSMOS — Symplectic Witness-Gated Realization Space
  * TESTS/test_core_c11.c : Native C11 ASan/UBSan test suite
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #define _DEFAULT_SOURCE

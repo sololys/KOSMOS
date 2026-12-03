@@ -6,7 +6,7 @@
  * isomorphism so no float, no truncating division, and no signed overflow
  * can ever occur.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_space.h"

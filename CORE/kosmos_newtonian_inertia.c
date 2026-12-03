@@ -9,7 +9,7 @@
  *       E_rem >= W_min  &&  2 * E_rem >= max(0, W_2x) + 2 * Q_toll
  *     eliminating the 1/2 == 0 integer division truncation bug (-> HOLD on low energy).
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v03.h"

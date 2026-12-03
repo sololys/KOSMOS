@@ -7,7 +7,7 @@
  * and requires independent Chu + nonce verification so an echo inside the
  * lightcone window never authorizes OPEN on its own.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v02.h"

@@ -2,7 +2,7 @@
 KOSMOS — Test 1: Phase Mirror Involution, Antisymplectic Form, and Disconnection.
 Verifies J(J(z)) == z, J* omega == -omega, INT64_MIN poison rejection, and
 pi o gamma == const inside HOLD.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

@@ -2,7 +2,7 @@
 KOSMOS — Test 3: Belnap-Dunn 4-Valued Chu Bench & Loop-Space Seam Check.
 Verifies UNKNOWN/REFUTED -> HOLD, VERIFIED -> OPEN, VERIFIED|REFUTED == CONFLICT -> KILL,
 missing witness_id -> HOLD, and non-zero seam_defect -> KILL.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

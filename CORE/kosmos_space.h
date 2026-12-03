@@ -4,7 +4,7 @@
  *
  * K = (E, B, omega, J, A, C_4, Omega)
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #ifndef KOSMOS_SPACE_H

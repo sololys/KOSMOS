@@ -6,7 +6,7 @@
  * ultrametric comparison via common-prefix depth, and cylinder narrowing
  * C_{h || e} subset C_h.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_space.h"

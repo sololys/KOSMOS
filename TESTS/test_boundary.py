@@ -2,7 +2,7 @@
 KOSMOS — Test 2: Division-Free L-Infinity Safety & Candidate Boundaries.
 Verifies single-spike KILL vs L2 masking, 15/10 non-truncation, extreme int64
 offset-binary distance, and separation of candidate REJECT (HOLD) from hard KILL.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

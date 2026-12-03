@@ -1,7 +1,7 @@
 """
 KOSMOS v0.2 — Falsification Suite for Cold-Boot WAL, Signed L01, 1024-Channel
 TRAP Isolation, Alexandrov Picosecond ToF, and 128-Bit Corner & Landauer Guard.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

@@ -10,7 +10,7 @@
 //   6. Monotonic anti-replay nonce & append-only CRC-32 history chain
 //   7. Combinational zero-clamp on actuator outputs unless verdict == OPEN (8'hA5)
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 `default_nettype none

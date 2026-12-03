@@ -1,6 +1,6 @@
 """
 KOSMOS — Surface, Zero-Float, Zero-Leak, Markdown Plate, and SHA-256 Manifest Verifier.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import argparse

@@ -2,7 +2,7 @@
 KOSMOS — Test 4: Append-Only Prefix Law, Cantor Cylinder Narrowing, and SHA-256 Chain.
 Verifies h_n <= h_{n+1}, C_{h||e} subset C_h, zero-float Cantor ultrametric ordering,
 absence of history rewrite APIs, and cryptographic detection of single-bit tampering.
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: LicenseRef-Sololys-ARR
 """
 
 import ctypes

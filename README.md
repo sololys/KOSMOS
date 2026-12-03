@@ -1,7 +1,7 @@
 # KOSMOS
 
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--0431--6637-A6CE39?style=flat-square)](https://orcid.org/0009-0006-0431-6637)
-[![License](https://img.shields.io/badge/License-Apache_2.0-4c566a?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/License-ALL__RIGHTS__RESERVED-2d3748?style=flat-square)](LICENSE)
 
 > Faserommet kan vendes ved $0.00\text{ V DC}$.  
 > Historien kan bare forlenges gjennom vitne.  
@@ -10,7 +10,7 @@
 **KOSMOS** ($\mathfrak{K}$) er en deterministisk univers- og realiseringsmodell skåret ut i heltalls-C11 (`0 float`), SystemVerilog IEEE 1800-2012 RTL og verifiserbare bevistester. Modellen samler tre soner i én sammenhengende kropp: et vendbart tredimensjonalt symplektisk faserom i hvile (`HOLD`), en vitnebundet to-takts sluse ($\Omega$), og en uforanderlig, prefiks-ordnet historikk med SHA-256-kjede.
 
 * **Forfatter / Author:** Marius Egerhei Torjusen · Risør, Norway (`ORCID: 0009-0006-0431-6637`)
-* **Lisens / License:** Apache-2.0
+* **Lisens / License:** ALL RIGHTS RESERVED (Non-commercial verification only — see [`LICENSE`](LICENSE) & [`NOTICE`](NOTICE))
 * **Bevisgrense / Evidence Boundary:** `L1 Deterministisk Programvare & Syntetiserbar RTL` · `INSPIRED_BY != IMPLEMENTS != PROVES`
 
 > **In English:** **KOSMOS** (`v0.4`) is a zero-dependency, integer-only (`0 float`) state-transition, crash-recovery, and hardware-interlock kernel implemented in strict C11 (`-Werror -pedantic`, `ASan/UBSan`) and synthesizable `IEEE 1800-2012` SystemVerilog RTL (`Yosys` verified, `XOR == 0` parity against C11; constitutional companion kernel: [`rosetta-omni-codex`](https://github.com/sololys/rosetta-omni-codex)). Inside the resting 3D symplectic chamber at $0.00\text{ V DC}$ (`HOLD`), trajectories $(q, p)$ can be reversed via $J(q, p) = (q, -p)$ without advancing history; crossing into committed state requires a two-stroke cryptographic witness gate ($W_{\mathrm{PRE}} \to W_{\mathrm{POST}}$), `fsync`-before-pulse binary `WAL` with `KTRN` torn-write quarantine, complementary dual-rail crowbar logic, 1,024-channel `TRAP` isolation, picosecond Time-of-Flight light-cone bounds, 3D discrete exterior calculus, and 256-bit division-free Schwarzschild & stationary $^{109}\text{Ag}$ Mössbauer lattice gates (`SPEC/00`–`13`; run `make verify`).

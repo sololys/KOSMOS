@@ -10,7 +10,7 @@
 //      down to STATE_UNRESOLVED first when an earlier PRE lacked POST.
 //   4. Calibrated Alexandrov picosecond ToF window & 64-bit corner guard ((80,80,10) > 100^2).
 //
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 `default_nettype none

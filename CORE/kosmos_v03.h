@@ -8,7 +8,7 @@
  *   - SPEC/11 : Pairwise 3rd-Law Reciprocity & Strict Discrete Nash Equilibrium
  *   - SPEC/12 : Relativistic Lightcone, Airgap, Entropy Sink & Godel Witness Gate
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #ifndef KOSMOS_V03_H

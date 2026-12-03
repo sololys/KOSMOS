@@ -14,7 +14,7 @@
  *   4. Preserves sticky unresolved_latched across KILL so clearing a torn-WAL
  *      or fault KILL steps down to STATE_UNRESOLVED if a prior PRE lacked POST.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #define _DEFAULT_SOURCE

@@ -2,7 +2,7 @@
  * KOSMOS v0.2 — Cold-Boot WAL, Signed L01, 1024-Channel Graph, Alexandrov ToF,
  * and 128-Bit Corner & Logical Landauer Guard (0 float, 0 heap)
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #ifndef KOSMOS_V02_H

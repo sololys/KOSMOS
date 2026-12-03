@@ -2,7 +2,7 @@
 // RTL/tb_kosmos_gate.sv : Self-checking IEEE 1800-2012 Testbench
 //
 // Exercises all 8 mandatory invariants in hardware simulation.
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: LicenseRef-Sololys-ARR
 
 `timescale 1ns / 1ps
 

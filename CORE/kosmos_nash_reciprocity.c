@@ -6,7 +6,7 @@
  * F_ij + F_ji == 0 pairwise for EVERY 0 <= i < j < K, and evaluates
  * 2 * |sum_j C_ij * q_j - B_i| < C_ii in exact 192-bit signed arithmetic.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v03.h"

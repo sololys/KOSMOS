@@ -9,7 +9,7 @@
  *   - One-way actuation: u_out != 0 => OPEN && inside A && Chu == VERIFIED
  *   - Subsumption: KILL > HOLD > OPEN
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_space.h"

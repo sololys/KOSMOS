@@ -5,7 +5,7 @@
  * Synthesizable IEEE 1800-2012 gate in XOR == 0 lockstep with
  * kosmos_eval_v04_rtl_twin() in CORE/kosmos_mossbauer_schwarzschild.c.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 `timescale 1ns/1ps

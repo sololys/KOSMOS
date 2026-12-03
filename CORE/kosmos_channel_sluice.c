@@ -6,7 +6,7 @@
  * channel k isolates k at 0 mV without perturbing neighbors or non-neighbors,
  * while a global plant/conflict breach trips global_kill across all channels.
  *
- * SPDX-License-Identifier: Apache-2.0
+ * SPDX-License-Identifier: LicenseRef-Sololys-ARR
  */
 
 #include "kosmos_v02.h"
