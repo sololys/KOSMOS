@@ -3,122 +3,125 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--0431--6637-A6CE39?style=flat-square)](https://orcid.org/0009-0006-0431-6637)
 [![License](https://img.shields.io/badge/License-ALL__RIGHTS__RESERVED-2d3748?style=flat-square)](LICENSE)
 
-> Faserommet kan vendes ved $0.00\text{ V DC}$.  
-> Historien kan bare forlenges gjennom vitne.  
-> Kontinuerlig bevegelse krysser aldri terskelen alene.
+> A brass carriage on an oiled surface plate can reverse at $0.00\text{ V DC}$.  
+> The punched paper tape advances by one tooth only when the escapement pawl drops.  
+> Smooth motion on the bench never closes the main knife-switch on its own.
 
-**KOSMOS** ($\mathfrak{K}$) er en deterministisk univers- og realiseringsmodell skåret ut i heltalls-C11 (`0 float`), SystemVerilog IEEE 1800-2012 RTL og verifiserbare bevistester. Modellen samler tre soner i én sammenhengende kropp: et vendbart tredimensjonalt symplektisk faserom i hvile (`HOLD`), en vitnebundet to-takts sluse ($\Omega$), og en uforanderlig, prefiks-ordnet historikk med SHA-256-kjede.
+**KOSMOS** ($\mathfrak{K}$, `v0.4`) is a zero-dependency, integer-only (`0 float`) electromechanical-style interlock, crash-recovery, and discrete classical-mechanics kernel implemented in strict `ISO C11` (`-Werror -pedantic`, `ASan/UBSan`) and synthesizable `IEEE 1800-2012` SystemVerilog RTL (`Yosys` verified, `384/384` vector `XOR == 0` bit-exact parity against C11; companion gate grammar: [`rosetta-omni-codex`](https://github.com/sololys/rosetta-omni-codex)).
 
-* **Forfatter / Author:** Marius Egerhei Torjusen · Risør, Norway (`ORCID: 0009-0006-0431-6637`)
-* **Lisens / License:** ALL RIGHTS RESERVED (Non-commercial verification only — see [`LICENSE`](LICENSE) & [`NOTICE`](NOTICE))
-* **Bevisgrense / Evidence Boundary:** `L1 Deterministisk Programvare & Syntetiserbar RTL` · `INSPIRED_BY != IMPLEMENTS != PROVES`
-
-> **In English:** **KOSMOS** (`v0.4`) is a zero-dependency, integer-only (`0 float`) state-transition, crash-recovery, and hardware-interlock kernel implemented in strict C11 (`-Werror -pedantic`, `ASan/UBSan`) and synthesizable `IEEE 1800-2012` SystemVerilog RTL (`Yosys` verified, `XOR == 0` parity against C11; constitutional companion kernel: [`rosetta-omni-codex`](https://github.com/sololys/rosetta-omni-codex)). Inside the resting 3D symplectic chamber at $0.00\text{ V DC}$ (`HOLD`), trajectories $(q, p)$ can be reversed via $J(q, p) = (q, -p)$ without advancing history; crossing into committed state requires a two-stroke cryptographic witness gate ($W_{\mathrm{PRE}} \to W_{\mathrm{POST}}$), `fsync`-before-pulse binary `WAL` with `KTRN` torn-write quarantine, complementary dual-rail crowbar logic, 1,024-channel `TRAP` isolation, picosecond Time-of-Flight light-cone bounds, 3D discrete exterior calculus, and 256-bit division-free Schwarzschild & stationary $^{109}\text{Ag}$ Mössbauer lattice gates (`SPEC/00`–`13`; run `make verify`).
+* **Author:** Marius Egerhei Torjusen · Risør, Norway (`ORCID: 0009-0006-0431-6637`)
+* **Inspection & Verification:** Openly cloneable and locally reproducible via `make verify` (`0` external packages); commercial and patent rights remain reserved during pending filings (see [`LICENSE`](LICENSE) & [`NOTICE`](NOTICE)).
+* **Evidence Boundary:** `L1 Deterministic Software & Synthesizable RTL` · `INSPIRED_BY != IMPLEMENTS != PROVES`
 
 ---
 
-## 0. Terskelen mellom benken og kvitteringen
+## 0. The Surface Plate, the Knife-Switch, and the Ratchet
 
-På arbeidsbenken kan en kloss snus rundt i hånden hundre ganger uten at noe utenfor rommet har flyttet seg. Så lenge hovedbryteren står åpen med fem millimeter tørr luft mellom kobberklossene og $0.00\text{ V}$ på skinna, koster et vilt forslag bare regnetid. En bane kan speiles baklengs, måles mot veggen og legges rolig tilbake på bordet hvis den er skjev. Ingenting i terrenget har brent fast.
+On a 1950s machine-shop surface plate, I can slide a machined brass carriage across oiled cast iron a hundred times while the main bakelite knife-switch stands open with a $5.0\text{ mm}$ dry air gap and $0.00\text{ V DC}$ on the solenoid rail. Position $q = (q_x, q_y, q_z)$ rests on the iron plate without an artificial origin; linear impulse $p = (p_x, p_y, p_z)$ rides with the mass as its stored mechanical momentum. When I reverse the handwheel via $J(q, p) = (q, -p)$, the carriage retraces its exact groove without advancing the mechanical ratchet counter by a single tooth.
 
-Fellen i nesten all digital modellering er å bruke samme tall og samme minnecelle for tanken før bryteren og handlingen etterpå. Da glir et uferdig utkast rett ut i jernet bare fordi en klokke tikket ut, eller fordi et gjennomsnitt så pent ut på skjermen mens én skarp spiss sprengte grensen. Enda verre er troen på at en utført handling kan angres ved å trekke fra samme tall i neste linje, som om en utskrevet kvittering på papir forsvinner hvis kassaapparatet slås av.
+Most digital control software fails because it stores an unverified trial calculation and a live actuator command in the same floating-point register. That is the electrical equivalent of wiring a pencil sketch straight to a $5.00\text{ V DC}$ relay coil, or pretending a hole punched in paper tape vanishes if I subtract the same number on the next line. Averaging error with an RMS meter hides a single sharp voltage spike that welds a contact shut; letting a timer expire into actuation lets a stalled loop drift across a live boundary.
 
-I **KOSMOS** er kandidaten inne i rommet og hendelsen utenfor skilt med et rent topologisk kutt. Posisjonen $q = (x, y, z)$ hviler på et tredimensjonalt gulv uten kunstig nullpunkt, mens spenningen og bevegelsen $p = (p_x, p_y, p_z)$ henger over hvert punkt som dets ledsager. Inne i dette rommet vender fasespeilet $J(q, p) = (q, -p)$ bevegelsen eksakt tilbake ved nytt slag, uten at den historiske adressen rører seg en millimeter. For å krysse dørstokken ut av rommet kreves to adskilte grep: først et uavhengig forhåndsvitne ($W_{\mathrm{PRE}}$) som slipper ett steg ut på broen, og deretter et kjedet ettervitne ($W_{\mathrm{POST}}$) som bekrefter hva som faktisk traff bakken. Forsvinner strømmen midt på broen, stenges slusen i uavklart lås frem til et menneske ved spaken gjør opp regnskapet med ny signatur i loggen.
+In **KOSMOS**, the trial bench inside the room and the committed stroke outside are separated by a hard mechanical-style interlock (`SPEC/00` to `SPEC/13`):
+
+* **`HOLD` (`0x3C` · `0.00 V DC` Surface Plate):** Knife-switch open. Candidate trajectories $(q, p)$ can be stepped, gauged against fixed-jaw calipers, and reversed via $J(q, p) = (q, -p)$ at zero bus voltage ($u = 0$).
+* **`OPEN` (`0xA5` · `5.00 V DC` Two-Stroke Escapement):** Crossing onto the live rail requires two distinct witness strokes. Stroke 1 ($W_{\mathrm{PRE}}$) stamps an `fsync` binary write-ahead drum record (`KTRN`) before lifting the detent pawl into `IN_FLIGHT`. Stroke 2 ($W_{\mathrm{POST}}$) chains the post-stroke receipt onto the history tape. If power drops mid-stroke, a weighted deadman latch locks the cold-booted gate in `UNRESOLVED` at $0.00\text{ V DC}$ until an operator signs a one-time `HMAC-SHA256` clearance at `Level 01`.
+* **`TRAP` (`0x5A` · `0.00 V DC` Shear-Pin Bulkhead):** Across 1,024 locally bounded channels ($\deg(k) \le 4$), a local fault shears only channel $k$'s brass pin ($u_k = 0$) in $O(1)$ integer cycles while the remaining 1,023 channels keep running.
+* **`KILL` (`0x00` · `0.00 V DC` Master Crowbar):** A spring-loaded copper shunt across the main bus. Any hard caliper breach, dual-rail wire fault (`00` or `11`), conflicting witness pair, or unclosed Vernier traverse loop trips the crowbar and severs every output.
 
 ```text
 +------------------------------------------------------------------------+
-|  FOUR-VERDICT SPATIAL TOPOLOGY : BENCH, BULKHEAD & RAIL  (KOSMOS v0.4) |
+|  ELECTROMECHANICAL ESCAPEMENT, SHEAR-PIN & CROWBAR TOPOLOGY  (v0.4)    |
 +------------------------------------------------------------------------+
 |                                                                        |
-|  +--------------------+       SLUICE WALL        +------------------+  |
-|  |    HOLD  (0x3C)    |         (Pi_K)           |   OPEN  (0xA5)   |  |
-|  |   Reversible room  |======[ BOUNDARY ]=======>| Physical action  |  |
-|  | 0.00 V  (can flip) |       |          |       | 5.00 V  (work)   |  |
+|  +--------------------+      ESCAPEMENT PAWL     +------------------+  |
+|  |    HOLD  (0x3C)    |          (Pi_K)          |   OPEN  (0xA5)   |  |
+|  | Cast-iron plate    |======[ KNIFE-SWITCH ]===>| Solenoid bus     |  |
+|  | 0.00 V  (handwheel)|       |          |       | 5.00 V  (stroke) |  |
 |  +--------------------+       |          |       +------------------+  |
-|                      1-channel|          |hard                         |
-|                          fault|          |breach                       |
+|                      1-channel|          |bus or                       |
+|                       overload|          |rail fault                   |
 |                               v          v                             |
 |                      +----------------+  +------------------+          |
 |                      |  TRAP  (0x5A)  |  |   KILL  (0x00)   |          |
-|                      | Bulkhead vault |  | Severed bus rail |          |
-|                      | 0.00 V latched |  | 0.00 V master cut|          |
+|                      | Brass shear-pin|  | Copper crowbar   |          |
+|                      | 0.00 V ch. cut |  | 0.00 V bus shunt |          |
 |                      +----------------+  +------------------+          |
-|                       Past one-way wall   Disconnects entire           |
-|                       out of HOLD, yet    control loop from            |
-|                       inside 5.00 V gap   5.00 V actuation             |
+|                       Isolates single     Drops master rail            |
+|                       faulted channel     and severs entire            |
+|                       inside bulkhead     5.00 V drive loop            |
 +------------------------------------------------------------------------+
 ```
 
 ---
 
-## 1. Den samlede konstruksjonen ($\mathfrak{K}$)
+## 1. Apparatus Construction ($\mathfrak{K}$)
 
 $$\mathfrak{K} = \bigl(E,\; B,\; \omega,\; J,\; \mathcal{A},\; \mathcal{C}_4,\; \Omega\bigr)$$
 
-Totalrommet for kandidater er en tellbar disjunkt sum over alle endelige historikkprefikser $h \in B = A^*$:
+The total trial chamber $E$ is a countable disjoint sum indexed over finite punched-tape history prefixes $h \in B = A^*$:
 
 $$E = \bigsqcup_{h \in B} \bigl(\{h\} \times T^*Q \times U \times C_h\bigr), \qquad \mathfrak{R}_\Omega = E \sqcup B$$
 
-Et punkt i kandidatrommet har fem koordinater $x = (h, q, p, u, s)$: historisk prefiks $h \in A^*$, posisjon $q \in Q$, impuls $p \in T_q^*Q$, pådrag $u \in U$, og kompatibel fremtidsgren $s \in C_h \subseteq A^{\mathbb{N}}$.
+Every trial state carries five exact integer coordinates $x = (h, q, p, u, s)$: history tape prefix $h \in A^*$, carriage position $q \in Q$, mechanical impulse $p \in T_q^*Q$, bounded drive $u \in U$, and admissible continuation cylinder $s \in C_h \subseteq A^{\mathbb{N}}$.
 
 ```text
 +------------------------------------------------------------------------+
-|  KOSMOS : K = (E, B, omega, J, A, C_4, Omega)                          |
+|  TWO-STROKE RATCHET & SYMPLECTIC BENCH : K = (E, B, omega, J, A, C_4)  |
 +------------------------------------------------------------------------+
-|  CHAMBER E (HOLD : u = 0, 0.00 V DC, pi o gamma = const)               |
+|  BENCH CHAMBER E  (HOLD : u = 0, 0.00 V DC, pi o gamma = const)        |
 |                                                                        |
-|  Base Q     : 3D Affine space over Euclidean displacements (no origin) |
-|  Body T*Q   : Symplectic phase z = (q, p), omega = sum dq_i ^ dp_i     |
-|  Mirror J   : Antisymplectic involution J(q, p) = (q, -p), J*w = -w    |
-|  Control U  : Exact integer L-inf Banach box (poison INT64_MIN fenced) |
-|  Bench C_4  : Belnap-Dunn Chu pairing P x W -> {?, 0, 1, CONFLICT}     |
-|  Seam Loop  : Holonomy defect Delta_seam == 0 required before gate     |
+|  Plate Q    : 3D Affine cast-iron bed (displacements q_2 - q_1 only)   |
+|  Carriage   : Symplectic pair z = (q, p), omega = sum dq_i ^ dp_i      |
+|  Handwheel J: Antisymplectic reversal J(q, p) = (q, -p), J*w = -w      |
+|  Caliper U  : Division-free integer L-inf go/no-go gauge (poison fence)|
+|  Relay C_4  : Four-state witness bridge P x W -> {?, 0, 1, CONFLICT}   |
+|  Traverse   : Closed Vernier loop check Delta_seam == 0 before pawl    |
 +-----------------------------------+------------------------------------+
                                     |
-                          [ OMEGA SLUICE GATE ]
-                   Stroke 1 : W_PRE  -> OPEN (IN_FLIGHT)
-                   Stroke 2 : W_POST -> REALIZED (or UNRESOLVED_LOCK)
+                          [ OMEGA ESCAPEMENT ]
+                   Stroke 1 : W_PRE  -> fsync KTRN -> OPEN (IN_FLIGHT)
+                   Stroke 2 : W_POST -> REALIZED   (or UNRESOLVED latch)
                                     |
 +-----------------------------------+------------------------------------+
-|  DISCRETE HISTORY B = A* & CANTOR CONTINUATION C_h subset A^N          |
+|  PUNCHED HISTORY TAPE B = A* & CONTINUATION CYLINDER C_h subset A^N    |
 |                                                                        |
-|  Prefix Law : h_{n+1} = h_n || e_n  (SHA-256 chained, 0 overwrite)     |
-|  Cylinder   : C_{h || e} subset C_h (exact integer prefix depth l)     |
+|  Ratchet Law: h_{n+1} = h_n || e_n  (FIPS 180-4 SHA-256, 0 overwrite)  |
+|  Nested Stop: C_{h || e} subset C_h (exact integer tooth count l)      |
 |  Verdicts   : OPEN (0xA5) | HOLD (0x3C) | TRAP (0x5A) | KILL (0x00)    |
 +------------------------------------------------------------------------+
 ```
 
-### Byggesteinene og deres presise oppgaver
+### Apparatus Parts and Mechanical Roles
 
-| Rom i $\mathfrak{K}$ | Konkret jobb i modellen | Hva som holdes utenfor |
+| Space in $\mathfrak{K}$ | 1950s Bench Mechanism & Exact Integer Job | Failure Mode Excluded |
 | :--- | :--- | :--- |
-| **Affine space** ($Q$ over 3D Euclidean) | Posisjon $q = (q_x, q_y, q_z)$ uten kunstig origo; kun differanser $q_2 - q_1$ er vektorer. | Rent vektorrom med påtvunget $(0,0,0)$. |
-| **Fiber + Symplectic + Liouville space** ($T^*Q, \omega$) | Kobler sted $q$ og spenning $p$ med $\omega = \sum dq_i \wedge dp_i$ og bevart fasevolum i modellen. | Løse variabellister uten paring av kraft og vei. |
-| **Hausdorff ($T_2$) + Banach $L^\infty$** ($U, \mathcal{A}$) | Skiller tilstander rent og måler verste enkeltavvik $\lvert x_i - r_i \rvert \le \tau_i$ uten divisjon eller flyttall. | $L^2\text{-snitt}$ som skjuler farlige enkeltpulser. |
-| **Chu space over Belnap–Dunn $\mathcal{FOUR}$** ($\mathcal{C}_4$) | Prøver kandidater $P$ mot vitner $W$ med fire utfall: `?`, `0`, `1` og `CONFLICT` ($\top$). | Treverdig tabell som gjemmer vitnekonflikt i `?`. |
-| **Loop space** (sømkontroll $\Delta_{\text{seam}}$) | Fanger ikke-lukkende sløyfer rundt kammeret som hard feil i stedet for å glatte over glippen. | Taus avrunding av globale sømavvik. |
-| **Sierpiński space** ($\mathbb{S} = \{0, 1\}$) | Klassifiserer åpne vitnepredikater topologisk (ikke påstått som fysisk tilbakelås). | Magisk tro på at topologi alene hindrer tilbakeskriving. |
-| **Locally finite + Sequence + Cantor + Polish space** | Diskret historikk $B = A^*$, krympende sylindere $C_{h \parallel e} \subsetneq C_h$ og komplett separabelt totalrom $E$. | Tiden lagt ned som ferdig fjerde gulvplanke. |
+| **Affine 3D Bed** ($Q$) | Surface-plate coordinates $q = (q_x, q_y, q_z)$ with no privileged $(0,0,0)$; only displacements $q_2 - q_1$ are vectors. | Arbitrary coordinate-origin bias. |
+| **Cotangent Symplectic Carriage** ($T^*Q, \omega$) | Couples carriage travel $q$ and impulse $p$ via $\omega = \sum dq_i \wedge dp_i$ with exact phase-volume conservation in `L1`. | Uncoupled state lists with drift between force and travel. |
+| **Hausdorff ($T_2$) + $L^\infty\text{-Caliper}$** ($U, \mathcal{A}$) | Fixed-jaw go/no-go gauge checking worst single-axis clearance $\lvert x_i - r_i \rvert \le \tau_i$ with zero division and zero floats. | RMS / $L^2\text{-meters}$ that mask single-channel spikes. |
+| **Belnap-Dunn Relay Bridge** ($\mathcal{C}_4$) | Evaluates proposals $P$ against independent witnesses $W$ across four relay states: `?`, `0`, `1`, and shorted `CONFLICT` ($\top$). | Three-valued logic that hides sensor disagreement inside `?`. |
+| **Closed Traverse Loop** ($\Delta_{\text{seam}}$) | Sums integer loop-closure error around bench circuits and trips hard if $\Delta_{\text{seam}} \neq 0$. | Silent rounding of cumulative multi-axis backlash. |
+| **One-Way Pawl Classifier** ($\mathbb{S} = \{0, 1\}$) | Models asymmetric open witness latches (kept distinct from physical hardware irreversibility). | Confusing logical asymmetry with physical WORM storage. |
+| **Discrete Ratchet Tape & Cylinders** ($B, C_h$) | Append-only prefix chain $B = A^*$ with strictly shrinking future cylinders $C_{h \parallel e} \subsetneq C_h$. | Treating time as a reversible fourth spatial plank. |
 
 ---
 
-## 2. Kosmos-teoremet og benkrevisjonene
+## 2. Classical Bench Laws & Silicon Parity (`v0.1` to `v0.4`)
 
-1. **Kosmos-teoremet ($\pi \circ \gamma = \text{konstant}$):** Projeksjonen $\pi : E \to B$ gitt ved $\pi(h, q, p, u, s) = h$ er kontinuerlig mot et diskret, lokalt endelig basisrom $B$. Enhver kontinuerlig bane $\gamma : [0, 1] \to E$ tvinges dermed til å ligge i ett og samme historiske fiber. Ingen glatt deformasjon i `HOLD` kan snike seg over i en ny historisk hendelse; overgangen krever sluseoperasjonen $\Omega$.
-2. **Symmetrisk heltallsgitter uten toerkomplement-felle:** I vanlig 64-bits heltallsaritmetikk mangler `INT64_MIN` ($-2^{63}$) positiv motpart, slik at $-p$ gir udefinert oppførsel og bryter $J^2 = I$. **KOSMOS** gjerder ut `INT64_MIN` som ulovlig giftverdi (`KOSMOS_POISON_MIN`) og låser faserommet til det eksakt symmetriske gitteret $[-M, +M]^6$ ($M = 2^{63}-1$), der $J(J(z)) = z$ og $J^*\omega = -\omega$ holder bit-eksakt i 128-bits heltall.
-3. **Skille mellom kandidatavvisning (`HOLD`) og hard grense (`KILL`):** En vill idé inne i tenkerommet skal avvises til `HOLD` ($u = 0$), ikke sprenge hovedsikringen. Bare brudd på anleggets harde ramme $\mathcal{A}_{\text{hard}}$, motstridende vitner (`CONFLICT`), åpen sløyfesprekk ($\Delta_{\text{seam}} \neq 0$), repriseforsøk eller giftverdier utløser låst `KILL` ($0.00\text{ V}$).
-4. **To-takts realisering (`OPEN != REALIZED`) og kaldstart-lås (`v0.2`):** Godkjent $W_{\mathrm{PRE}}$ gir dommen `OPEN` (`0xA5`), skriver binær WAL-post med `fsync()` og flytter slusen til `IN_FLIGHT`. Forsvinner strømmen før $W_{\mathrm{POST}}$, gjenoppstår porten ved kaldstart fra disk direkte i `UNRESOLVED` med $u = 0$, og gjenoppretting krever engangs `HMAC-SHA256`-signatur over gjeldende `head_hash`.
-5. **Kanalisolasjon, pikosekund-flytid, 128-bits hjørnevakt og dual-rail (`v0.2` / `v0.2.1`):** 1 024 lokalt endelige kanaler ($\deg \le 4$) med isolert `TRAP` (`0x5A`), Alexandrov-tidsvindu $[\tau_{\min} + \delta\tau_{\text{cal}}, \tau_{\max} - \delta\tau_{\text{cal}}]$, rotfri 128-bits kulevakt som fanger hjørnefeller som $(80, 80, 10)$ mot $100^2$, og komplementær dual-rail SystemVerilog-sluse med to-syklus `WAL-før-puls` og `KTRN`-karantene.
-6. **3D cellekalkyle, Nitonisk treghet, Nashusistisk gjensidighet og kausal horisont (`v0.3`):** Eksakte heltallsoperatorer (`grad`, `curl`, `div`, 7-punkts `laplacian`) med $D_1 D_0 \equiv 0$, $D_2 D_1 \equiv 0$ og Faraday–Lenz-lås (`SPEC/09`), lokal treghet og doblet kinetisk arbeid med retten til hvile (`SPEC/10`), parvis 3.-lovs-symmetri og diskret Nash-likevekt (`SPEC/11`), samt Minkowski-lyskjegle, luftspalte-lås, entropitak og Gödel-vitnegrense med bit-eksakt `XOR == 0` paritet mellom C11 og RTL (`SPEC/12`).
-7. **Stasjonært $^{109}\text{Ag}$ Mössbauer-tyngdegitter og 256-bits Schwarzschild-lås (`v0.4`, `SPEC/13`):** 41-stripes $10\;\mu\text{m}$ detektorgitter med 32-bits fotonsum ($\ge 5\,625$), kryssmultiplisert $3\sigma\text{-dippsperre}$ $(C_\infty - C_{\min})^2 \ge 9 C_\infty$ mot ett-fotons Poisson-støy, Moreau-dødsone $C = 1\text{ bin}$ og portabel 256-bits divisjonsfri Schwarzschild-rødforskyvning $q^2 r_1(r_2 - r_s) = p^2 r_2(r_1 - r_s)$ uten 128-bits trunkering (`128/128` C11 $\leftrightarrow$ RTL `XOR == 0`).
+1. **Air-Gap Disconnection Law ($\pi \circ \gamma = \text{const}$, `SPEC/00`):** Because projection $\pi(h, q, p, u, s) = h$ maps into a discrete, locally finite ratchet base $B$, every continuous curve $\gamma : [0, 1] \to E$ stays locked to a single history tooth $h$. No smooth motion or clock tick inside `HOLD` can advance the tape; only the discrete escapement $\Omega$ crosses into $B$.
+2. **Symmetric Gauge Block & Poisoned `-2^63` Stop (`SPEC/01`-`02`):** In standard 64-bit two's-complement arithmetic, `INT64_MIN` ($-2^{63}$) has no positive counterpart, so negating momentum overflows and breaks $J^2 = I$. **KOSMOS** fences `INT64_MIN` as `KOSMOS_POISON_MIN` and restricts $(q, p)$ to the symmetric integer bed $[-M, +M]^6$ ($M = 2^{63}-1$), preserving $J(J(z)) = z$ and 128-bit $J^*\omega = -\omega$ bit-for-bit.
+3. **Trial Rejection (`HOLD`) vs. Bus Crowbar (`KILL`, `SPEC/03`-`04`):** Pushing a bold trial stroke against the candidate stop $\mathcal{A}_{\text{cand}}$ simply returns the carriage to `HOLD` ($u = 0$) without blowing the main fuse. Only breaches of the hard machine frame $\mathcal{A}_{\text{hard}}$, shorted witness conflicts (`CONFLICT`), open loop seams ($\Delta_{\text{seam}} \neq 0$), replay nonces, or poison values drop the master `KILL` crowbar.
+4. **Two-Stroke Drum WAL (`KTRN`), 1,024 Shear-Pin Bulkheads & Dual-Rail Silicon (`v0.2`, `SPEC/05`-`08`):** `kosmos_wal.c` enforces `fsync`-before-pulse binary logging with `KTRN` torn-write quarantine; a power cut between `W_PRE` and `W_POST` cold-boots directly into `UNRESOLVED` ($u = 0$). `kosmos_dual_rail_gate.sv` pairs complementary `01`/`10` signal rails (where `00` or `11` fires `crowbar_trip` combinatorially) with picosecond Time-of-Flight bounds and a root-free 128-bit squared-radius corner gauge ($(80, 80, 10)$ caught against $100^2$).
+5. **1950s Classical Lattice Mechanics: Hooke, Faraday-Lenz, Newton & Pairwise Reciprocity (`v0.3`, `SPEC/09`-`12` · `256/256 XOR == 0`):** Exact 3D integer cell operators (`grad`, `curl`, `div`, 7-point `laplacian`) satisfying $D_1 D_0 \equiv 0$, $D_2 D_1 \equiv 0$, and Faraday-Lenz opposition $\mathcal{E} \cdot \Delta \Phi_B \le 0$; Newtonian inertia bounds $\lvert m_i \Delta^2 q_i \rvert \le F_{\max,i} \Delta t$ using doubled integer kinetic work (preventing `1/2 == 0` integer truncation) and a safe right-to-rest in `HOLD`; pairwise Newton third-law balance $F_{ij} + F_{ji} = 0$ with strict discrete equilibrium; causal signal-propagation cone $\Delta r^2 \le c^2 \Delta t^2$, cooling-sink ceiling $\dot{S}_{\mathrm{gen}} \le \dot{S}_{\mathrm{sink}}$, and bounded proof-step counter (`256/256` C11 $\leftrightarrow$ RTL `XOR == 0` parity).
+6. **1958-1959 Recoilless Crystal Resonance & Tower Frequency-Ratio Stress-Test (`v0.4`, `SPEC/13` · `128/128 XOR == 0`):** Inspired by Rudolf Mössbauer's 1958 recoilless crystal-lattice resonance bench in Munich and the 1959 22.5 m laboratory tower frequency-shift metrology, `kosmos_mossbauer_schwarzschild.c` and `kosmos_v04_mossbauer_schwarzschild_gate.sv` stress-test wide-word integer RTL without FPU or division hardware: a 41-slit $10\;\mu\text{m}$ stationary $^{109}\text{Ag}$ collimator detector ($\ge 5\,625$ counts, cross-multiplied $3\sigma\text{-dip}$ $(C_\infty - C_{\min})^2 \ge 9 C_\infty$ against single-count Poisson noise, $\pm 1\text{ bin}$ deadband, dead-strip routing to `TRAP`) paired with portable four-limb 256-bit cross-multiplication $q^2 r_1(r_2 - r_s) = p^2 r_2(r_1 - r_s)$ (`128/128` C11 $\leftrightarrow$ RTL `XOR == 0`, `0` latches in `Yosys`).
 
 ---
 
-## 3. Mappeinndeling
+## 3. Repository Layout
 
 ```text
 KOSMOS/
 |-- LICENSE
+|-- NOTICE
 |-- Makefile
 |-- MANIFEST.sha256
 |-- README.md
@@ -184,22 +187,24 @@ KOSMOS/
 
 ---
 
-## 4. Bygg og verifikasjon
+## 4. Build & Deterministic Verification
 
 ```bash
 make verify
 ```
 
-`make verify` kjører hele kjeden uten eksterne pakker:
+`make verify` runs the complete verification bench offline with zero third-party packages:
 
-* **C11-kjerne med ASan/UBSan:** Kompilerer `CORE/` og `TESTS/test_core_c11.c` med `gcc -std=c11 -Wall -Wextra -Werror -pedantic -Wconversion -Wsign-conversion -fsanitize=address,undefined`.
-* **SystemVerilog RTL & syntesesjekk:** Kjører `iverilog -g2012 -Wall` på alle fire RTL-slusene (`kosmos_gate.sv`, `kosmos_dual_rail_gate.sv`, `kosmos_v03_physics_gate.sv` og `kosmos_v04_mossbauer_schwarzschild_gate.sv`) og verifiserer syntetiserbarhet gjennom `yosys` (`0 latches, 0 errors`).
-* **Ni Python-bruddprøver mot `libkosmos.so`:** Verifiserer speilinvolusjon, $L^\infty\text{-grenser}$, Belnap–Dunn Chu-vitner, prefikslås med Cantor-sylindere, kaldstart-WAL (`KTRN`), 1 024-kanals `TRAP`, 3D cellekalkyle, $^{109}\text{Ag}$ Mössbauer / 256-bits Schwarzschild og `384`-vektors samlet C11 $\leftrightarrow$ RTL `XOR == 0`-paritet.
-* **Overflate- og seglkontroll:** Verifiserer `0 float` i kjerne og RTL, `0` lekkede stier, kollisjonsfri MathJax, rette `text`-rammer og gyldig `MANIFEST.sha256`.
+* **Strict ISO C11 Kernel (`ASan` + `UBSan`):** Compiles `CORE/` and `TESTS/test_core_c11.c` under `gcc -std=c11 -Wall -Wextra -Werror -pedantic -Wconversion -Wsign-conversion -fsanitize=address,undefined`.
+* **SystemVerilog RTL Simulation & Synthesis Gate:** Simulates all four RTL interlocks (`kosmos_gate.sv`, `kosmos_dual_rail_gate.sv`, `kosmos_v03_physics_gate.sv`, and `kosmos_v04_mossbauer_schwarzschild_gate.sv`) via `iverilog -g2012 -Wall` and synthesizes each gate through `yosys` (`0 latches, 0 errors`).
+* **Nine Adversarial & Silicon-Parity Suites (`libkosmos.so`):** Exercises mirror involution, division-free $L^\infty\text{-calipers}$, Belnap-Dunn relay witnesses, Cantor prefix cylinders, torn-write `KTRN` cold-boot recovery, 1,024-channel `TRAP` shear-pins, 3D lattice calculus, 256-bit wide-word metrology, and `384/384` combined C11 $\leftrightarrow$ RTL `XOR == 0` vector parity.
+* **Surface & Cryptographic Manifest Audit:** Enforces `0 float` across `CORE/` and `RTL/`, zero leaked local paths, collision-free MathJax, aligned `text` plates, and SHA-256 integrity across every file in `MANIFEST.sha256`.
 
 ---
 
-## 5. Bevisgrense (`L1 != PROVES`)
+## 5. Evidence Boundary (`L1 != PROVES`) & Norsk Verkstednotat
 
-* **Verifisert lokalt (`L1`):** Eksakt heltallsgeometri på $[-M, +M]^6$, 128-bits antisymplektisk identitet $J^*\omega = -\omega$, divisjonsfri $L^\infty\text{-kontroll}$, to-takts vitnelås (`PRE` / `POST`), kryptografisk kjedet prefikshistorikk (FIPS 180-4 SHA-256), og syntetiserbar SystemVerilog RTL-paritet.
-* **Utenfor programvarens rekkevidde:** Fysisk tapsfrihet eksisterer ikke i silisium; enhver reell sletting og svitsjing dissiperer varme. Programvarekjeden i `kosmos_history.c` er en append-only kryptografisk logg i minne, ikke fysisk WORM-maskinvare, og fysisk nødkutt krever mekanisk luftgap på `Level 01`.
+* **Locally Verified (`L1`):** Exact integer phase geometry on $[-M, +M]^6$, 128-bit antisymplectic identity $J^*\omega = -\omega$, division-free $L^\infty\text{-calipers}$, two-stroke `fsync` witness interlock (`W_PRE` / `W_POST`), FIPS 180-4 SHA-256 prefix tape, and synthesizable SystemVerilog RTL parity (`384/384 XOR == 0`).
+* **Outside Software Reach:** Silicon switching always dissipates physical heat; no software routine is thermodynamically lossless. `kosmos_history.c` and `kosmos_wal.c` implement append-only cryptographic chains on storage media rather than physical WORM hardware, and true emergency isolation requires a mechanical `Level 01` copper air-gap contact outside the processor.
+
+**Kort norsk verkstednotat:** Jeg har bygget **KOSMOS** som en mekanisk 1950-talls prøvebenk i heltalls-C11 (`0 float`) og syntetiserbar SystemVerilog RTL (`SPEC/00` til `SPEC/13`). Så lenge bakelittbryteren står åpen ved $0.00\text{ V DC}$ (`HOLD`), kan klossen på støpejernsplansjen vendes eksakt med $J(q, p) = (q, -p)$ uten at hullbåndet rykker ett hakk frem; å slippe kraft ut på $5.00\text{ V}\text{-skinna}$ (`OPEN`) krever to adskilte vitneslag ($W_{\mathrm{PRE}} \to W_{\mathrm{POST}}$) med `fsync`-sikret `KTRN`-logg, mens enkeltkanal-brudd klipper messingsplinten i `TRAP` (`0x5A`) og harde rammebrudd slår inn kobberspett-kortslutteren i `KILL` (`0x00`). Detaljerte spesifikasjoner på norsk ligger i [`KOSMOS_MANIFEST.md`](KOSMOS_MANIFEST.md) og [`SPEC/`](SPEC/).

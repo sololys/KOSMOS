@@ -290,27 +290,27 @@ def test_c11_rtl_xor_zero_parity(lib: ctypes.CDLL) -> None:
     rng = random.Random(20260300)
     for _ in range(240):
         rv = make_clean_vec()
-        if rng.random() < 0.12:
+        if rng.randrange(100) < 12:
             rv.rail_n = rng.randint(0, 15)
-        if rng.random() < 0.10:
+        if rng.randrange(100) < 10:
             rv.dt_ticks = 0
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.dphi_b = rng.choice([-50, 0, 50])
             rv.emf_induced = rng.randint(-150, 150)
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.force_in = rng.choice([I32_MIN, -120, -50, 0, 50, 120])
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.f_ba = -rv.f_ab + rng.choice([0, 1, -1])
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.dr_sq = rng.randint(0, 2000)
             rv.ct_sq = rng.randint(0, 2000)
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.nash_res_abs_2x = rng.randint(0, 30)
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.formal_iters = rng.randint(50, 150)
             rv.has_ext_witness = rng.choice([0, 1])
             rv.undecidable_hit = rng.choice([0, 1])
-        if rng.random() < 0.15:
+        if rng.randrange(100) < 15:
             rv.energy_rem_2x = rng.randint(100, 500)
         vectors.append(rv)
 
